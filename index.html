@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shambhavi × Oasis AI — Founding AI Engineer</title>
+<style>
+  :root{
+    --ground:#FBF8F3; --raised:#FFFFFF; --ink:#231A12; --muted:#6E6154;
+    --accent:#C4611D; --accent-soft:#F8E9DC; --hair:#EBE2D6;
+    --good:#1E7A46; --bad:#B3402E;
+    --shadow:0 1px 2px rgba(35,26,18,.05),0 10px 28px rgba(35,26,18,.07);
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Code","Roboto Mono",Menlo,Consolas,monospace;
+    --maxw:760px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--ground:#151009; --raised:#1F1810; --ink:#F2EAE0; --muted:#A6987F;
+      --accent:#E8853F; --accent-soft:#2E2013; --hair:#332918;
+      --good:#4CC383; --bad:#E06B54;
+      --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.38);}
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.62;
+    -webkit-font-smoothing:antialiased;padding-bottom:64px;}
+  .container{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .top{border-bottom:1px solid var(--hair);background:var(--raised);}
+  .top .container{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;
+    font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+  .top b{color:var(--ink);font-weight:600;}
+  .top .role{color:var(--accent);font-weight:600;}
+  .hero{padding:54px 0 8px;}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:18px;}
+  h1{font-size:clamp(29px,5vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.02em;
+    text-wrap:balance;max-width:19ch;}
+  .lede{font-size:clamp(16px,2.2vw,18px);color:var(--muted);margin-top:20px;max-width:58ch;}
+  .lede b{color:var(--ink);font-weight:600;}
+  .rule{height:1px;background:var(--hair);border:0;margin:42px 0;}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:6px;}
+  .kicker-sub{color:var(--muted);font-size:14.5px;margin-bottom:22px;}
+
+  /* ---------- calculator ---------- */
+  .calc{background:var(--raised);border:1px solid var(--hair);border-radius:16px;
+    box-shadow:var(--shadow);overflow:hidden;}
+  .calc-head{padding:18px 22px;border-bottom:1px solid var(--hair);}
+  .calc-head h3{font-size:17px;font-weight:700;letter-spacing:-.01em;}
+  .calc-head p{font-size:13.5px;color:var(--muted);margin-top:3px;}
+  .calc-body{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+  @media (max-width:640px){.calc-body{grid-template-columns:1fr;}}
+  .sliders{padding:20px 22px;border-right:1px solid var(--hair);}
+  @media (max-width:640px){.sliders{border-right:0;border-bottom:1px solid var(--hair);}}
+  .slider-row{margin-bottom:16px;}
+  .slider-row:last-child{margin-bottom:0;}
+  .slider-row label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;
+    margin-bottom:6px;}
+  .slider-row label output{font-family:var(--mono);color:var(--accent);font-weight:700;}
+  input[type=range]{width:100%;accent-color:var(--accent);height:22px;cursor:pointer;}
+  input[type=range]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .results{padding:20px 22px;display:flex;flex-direction:column;gap:14px;justify-content:center;}
+  .res{border:1px solid var(--hair);border-radius:12px;padding:14px 16px;}
+  .res .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;}
+  .res .num{font-family:var(--mono);font-size:26px;font-weight:700;margin-top:2px;
+    font-variant-numeric:tabular-nums;}
+  .res .sub{font-size:12.5px;color:var(--muted);margin-top:2px;}
+  .res.roas .num{color:var(--good);}
+  .res.truth .num{color:var(--bad);}
+  .res.truth.profit .num{color:var(--good);}
+  .gap{font-size:13.5px;padding:12px 16px;border-radius:12px;background:var(--accent-soft);
+    border:1px solid var(--hair);}
+  .gap b{font-family:var(--mono);}
+  .calc-foot{padding:14px 22px;border-top:1px solid var(--hair);font-size:13px;color:var(--muted);}
+  .calc-foot b{color:var(--ink);}
+
+  /* ---------- mapping ---------- */
+  .map{border:1px solid var(--hair);border-radius:14px;overflow:hidden;background:var(--raised);box-shadow:var(--shadow);}
+  .mrow{display:grid;grid-template-columns:1fr 1.3fr;border-bottom:1px solid var(--hair);}
+  .mrow:last-child{border-bottom:0;}
+  .ask{padding:15px 18px;border-right:1px solid var(--hair);}
+  .ask .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:4px;}
+  .ask p{font-size:14.5px;font-weight:600;}
+  .have{padding:15px 18px;}
+  .have p{font-size:14.5px;color:var(--muted);}
+  @media (max-width:600px){.mrow{grid-template-columns:1fr;}.ask{border-right:0;border-bottom:1px solid var(--hair);}}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+  @media (max-width:560px){.cards{grid-template-columns:1fr;}}
+  .card{display:block;text-decoration:none;color:inherit;background:var(--raised);border:1px solid var(--hair);
+    border-radius:13px;padding:17px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s;}
+  .card:hover{transform:translateY(-2px);border-color:var(--accent);}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .card .tag{font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:700;letter-spacing:.03em;}
+  .card h4{margin:9px 0 6px;font-size:15.5px;font-weight:700;}
+  .card p{font-size:13.5px;color:var(--muted);}
+  .card .go{font-family:var(--mono);font-size:12px;color:var(--accent);margin-top:11px;display:inline-block;}
+
+  .close{background:var(--raised);border:1px solid var(--hair);border-radius:15px;padding:24px;box-shadow:var(--shadow);}
+  .close p{margin-bottom:13px;font-size:15.5px;}
+  .close p:last-of-type{margin-bottom:0;}
+  .close .sign{font-weight:600;}
+  .contact{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:18px;padding-top:16px;
+    border-top:1px solid var(--hair);font-family:var(--mono);font-size:13px;}
+  .contact a{color:var(--accent);text-decoration:none;}
+  .contact a:hover{text-decoration:underline;}
+  .foot{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:center;margin-top:36px;}
+  @media (prefers-reduced-motion:reduce){.card{transition:none;}}
+</style>
+</head>
+<body>
+
+  <div class="top">
+    <div class="container">
+      <span><b>Shambhavi Puttane</b></span>
+      <span class="role">Founding AI Engineer &middot; Oasis AI</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <p class="eyebrow">Built for Charlotte &amp; the Oasis team</p>
+      <h1>Attribution says you're winning. The P&amp;L disagrees.</h1>
+      <p class="lede">That gap is Oasis's whole thesis, so instead of just telling you I get it, <b>I built a tiny version of it</b>. Drag the sliders. Watch the story attribution tells drift away from what the brand actually made.</p>
+    </header>
+
+    <hr class="rule">
+
+    <section>
+      <div class="calc">
+        <div class="calc-head">
+          <h3>The Profit Mirage &mdash; a 60-second demo</h3>
+          <p>A toy DTC brand, one month. Two ways of reading the same numbers.</p>
+        </div>
+        <div class="calc-body">
+          <div class="sliders">
+            <div class="slider-row">
+              <label for="rev">Revenue <output id="rev-out">$100k</output></label>
+              <input type="range" id="rev" min="20" max="300" value="100" step="5">
+            </div>
+            <div class="slider-row">
+              <label for="ads">Ad spend <output id="ads-out">$25k</output></label>
+              <input type="range" id="ads" min="0" max="120" value="25" step="1">
+            </div>
+            <div class="slider-row">
+              <label for="cogs">COGS <output id="cogs-out">35%</output></label>
+              <input type="range" id="cogs" min="10" max="70" value="35" step="1">
+            </div>
+            <div class="slider-row">
+              <label for="ship">Shipping &amp; fulfillment <output id="ship-out">12%</output></label>
+              <input type="range" id="ship" min="0" max="30" value="12" step="1">
+            </div>
+            <div class="slider-row">
+              <label for="ret">Returns <output id="ret-out">8%</output></label>
+              <input type="range" id="ret" min="0" max="30" value="8" step="1">
+            </div>
+          </div>
+          <div class="results">
+            <div class="res roas">
+              <div class="lbl">What attribution celebrates</div>
+              <div class="num" id="roas-num">4.0x ROAS</div>
+              <div class="sub">Revenue &divide; ad spend. Looks great on a dashboard.</div>
+            </div>
+            <div class="res truth" id="truth-box">
+              <div class="lbl">What the brand actually made</div>
+              <div class="num" id="truth-num">&minus;$X</div>
+              <div class="sub">After COGS, fulfillment, returns, and payment fees.</div>
+            </div>
+            <div class="gap" id="gap-line">At these settings the dashboards look healthy while the business loses money.</div>
+          </div>
+        </div>
+        <div class="calc-foot">
+          This is deliberately simplified, real unification across finance, inventory, and marketing data is far harder.
+          <b>That harder version is the job, and it's the messy-data problem I keep choosing.</b>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section>
+      <p class="kicker">Why me, for this exact problem</p>
+      <p class="kicker-sub">Every row is real, linked work — not keywords.</p>
+      <div class="map">
+        <div class="mrow">
+          <div class="ask"><p class="lbl">One source of truth</p><p>Unify messy financial, inventory, and marketing data</p></div>
+          <div class="have"><p>I normalized 97 hospital pricing files with wildly inconsistent schemas into one queryable store, then put a plain-language layer on top. Unifying financial data nobody else can read is my favorite problem.</p></div>
+        </div>
+        <div class="mrow">
+          <div class="ask"><p class="lbl">AI that answers money questions</p><p>LLMs over business data</p></div>
+          <div class="have"><p>Built PennyPath, a GraphRAG financial planner (4,194-entity knowledge graph) with What-If scenarios recomputing in ~50ms. Third place, Innovation Hack 2.0.</p></div>
+        </div>
+        <div class="mrow">
+          <div class="ask"><p class="lbl">Trustworthy, not just clever</p><p>Numbers a CFO can act on</p></div>
+          <div class="have"><p>I build evaluation into everything: LLM-as-Judge pipelines, faithfulness verification, explainable ML with SHAP. A profitability number nobody trusts is worthless.</p></div>
+        </div>
+        <div class="mrow">
+          <div class="ask"><p class="lbl">Founding-engineer speed</p><p>Ship end to end, fast</p></div>
+          <div class="have"><p>Full stack (React, Node, Python, FastAPI, Postgres) with Claude Code in my daily loop. This page, calculator included, was built in an afternoon.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section>
+      <p class="kicker">Proof, with links</p>
+      <div class="cards">
+        <a class="card" href="https://github.com/Sham-puttane/pennypath_innovationhack2.0" target="_blank" rel="noopener">
+          <span class="tag">FINANCE &middot; GRAPHRAG &middot; 3RD PLACE</span>
+          <h4>PennyPath</h4>
+          <p>AI financial planning over a real knowledge graph, with explainable recommendations.</p>
+          <span class="go">View build &rarr;</span>
+        </a>
+        <a class="card" href="https://github.com/Sham-puttane/Decoding-Hospital-Bills---A-Smart-QA-System-for-Machine-Readable-Price-Transparency-Data" target="_blank" rel="noopener">
+          <span class="tag">MESSY DATA &rarr; ONE TRUTH</span>
+          <h4>Hospital Price QA</h4>
+          <p>97 unreadable pricing files, one normalized store, natural-language answers. Solo, end to end.</p>
+          <span class="go">View build &rarr;</span>
+        </a>
+        <a class="card" href="https://github.com/Sham-puttane/rate_my_rep" target="_blank" rel="noopener">
+          <span class="tag">AGENTS &middot; CLAUDE CODE</span>
+          <h4>RateMyRep</h4>
+          <p>Agent pipeline turning messy PDFs into structured, queryable records. Hackathon-speed.</p>
+          <span class="go">View build &rarr;</span>
+        </a>
+        <a class="card" href="https://github.com/Sham-puttane" target="_blank" rel="noopener">
+          <span class="tag">EVERYTHING ELSE</span>
+          <h4>GitHub</h4>
+          <p>Multi-agent systems, evals, a published paper and one under review.</p>
+          <span class="go">github.com/Sham-puttane &rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <hr class="rule">
+
+    <section class="close">
+      <p>I'm applying for the Founding AI Engineer role. The honest version: I haven't worked inside a DTC brand yet, but unifying messy financial data into something people trust is exactly what I keep building, and I move at founding-team speed.</p>
+      <p>If this page did its job, I'd love to talk.</p>
+      <p class="sign">&mdash; Shambhavi Puttane &middot; MS Data Science, ASU (4.0)</p>
+      <div class="contact">
+        <a href="mailto:pshambhavi2@gmail.com">pshambhavi2@gmail.com</a>
+        <a href="https://github.com/Sham-puttane" target="_blank" rel="noopener">github.com/Sham-puttane</a>
+        <a href="https://www.linkedin.com/in/shambhavi-puttane" target="_blank" rel="noopener">linkedin.com/in/shambhavi-puttane</a>
+      </div>
+    </section>
+
+    <p class="foot">Hand-built for Oasis AI. No trackers, no framework, one file.</p>
+  </div>
+
+<script>
+(function(){
+  var rev=document.getElementById('rev'), ads=document.getElementById('ads'),
+      cogs=document.getElementById('cogs'), ship=document.getElementById('ship'),
+      ret=document.getElementById('ret');
+  var FEES=0.03; // payment processing
+  function fmtK(n){
+    var sign = n<0 ? "−" : "";
+    n=Math.abs(n);
+    return sign+"$"+(n>=100? Math.round(n) : n.toFixed(1))+"k";
+  }
+  function update(){
+    var R=+rev.value, A=+ads.value, C=+cogs.value/100, S=+ship.value/100, T=+ret.value/100;
+    document.getElementById('rev-out').textContent="$"+R+"k";
+    document.getElementById('ads-out').textContent="$"+A+"k";
+    document.getElementById('cogs-out').textContent=Math.round(C*100)+"%";
+    document.getElementById('ship-out').textContent=Math.round(S*100)+"%";
+    document.getElementById('ret-out').textContent=Math.round(T*100)+"%";
+
+    var roas = A>0 ? (R/A) : Infinity;
+    document.getElementById('roas-num').textContent =
+      (A>0 ? roas.toFixed(1)+"x ROAS" : "∞ ROAS");
+
+    var netRev = R*(1-T);
+    var truth = netRev - (R*C) - (R*S) - (R*FEES) - A;
+    var tn = document.getElementById('truth-num');
+    var tb = document.getElementById('truth-box');
+    tn.textContent = fmtK(truth);
+    tb.classList.toggle('profit', truth>=0);
+
+    var gap=document.getElementById('gap-line');
+    if (truth < 0 && (A===0 || roas >= 2.5)){
+      gap.innerHTML = "The mirage: <b>"+(A>0?roas.toFixed(1):"∞")+"x ROAS</b> on the dashboard, <b>"+fmtK(truth)+"</b> in reality. This gap is why Oasis exists.";
+    } else if (truth < 0){
+      gap.innerHTML = "Losing <b>"+fmtK(Math.abs(truth)).replace("$","$")+"</b> this month. At least the dashboard agrees.";
+    } else {
+      gap.innerHTML = "Actually profitable: <b>"+fmtK(truth)+"</b>. The goal isn't growth that looks good, it's growth that is good.";
+    }
+  }
+  [rev,ads,cogs,ship,ret].forEach(function(el){el.addEventListener('input',update);});
+  update();
+})();
+</script>
+</body>
+</html>
